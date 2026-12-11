@@ -8,7 +8,7 @@ $message = "";
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
-    if (!isset($_POST['csrf_token']) || !csrf_check($_POST['csrf_token'])) {
+    if (!isset($_POST['csrf_token']) || !csrf_validate($_POST['csrf_token'])) {
         http_response_code(403);
         exit("Invalid CSRF token");
     }
